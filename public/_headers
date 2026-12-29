@@ -1,8 +1,9 @@
 # Security and behaviour headers for all pages (Cloudflare Pages)
 # See docs/SECURITY_HEADERS.md for details.
 #
-# "! Access-Control-Allow-Origin" removes the "*" Cloudflare Pages adds by default. Nothing here
-# is fetched cross-origin (the font preloads are same-origin), decloak 2026-12-29.
+# "! Access-Control-Allow-Origin" removes the "*" Cloudflare Pages adds by default. No page or
+# asset is fetched cross-origin (the font preloads are same-origin), decloak 2026-12-29. The
+# public feed keeps "*" (rule below) so browser-based feed readers can still fetch it.
 
 /*
   Strict-Transport-Security: max-age=31536000
@@ -13,6 +14,9 @@
   Content-Security-Policy: upgrade-insecure-requests; default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'self' https://formspree.io; connect-src 'self' https://static.cloudflareinsights.com https://cloudflareinsights.com; base-uri 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=3600, s-maxage=86400
   ! Access-Control-Allow-Origin
+
+/rss.xml
+  Access-Control-Allow-Origin: *
 
 /_assets/*
   Cache-Control: public, max-age=31536000, immutable

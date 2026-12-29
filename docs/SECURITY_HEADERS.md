@@ -12,7 +12,7 @@ The site sends HTTP security headers via a `_headers` file in `public/`. Cloudfl
 | **Referrer-Policy: strict-origin-when-cross-origin** | Limits referrer data sent to other sites. |
 | **Permissions-Policy** | Disables unneeded browser features (document-domain, geolocation, microphone, camera). |
 | **Content-Security-Policy** | Restricts where scripts, styles, fonts, frames, and form submissions can load from. See below. |
-| **! Access-Control-Allow-Origin** | Removes the `Access-Control-Allow-Origin: *` Cloudflare Pages adds by default. Nothing on the site is fetched cross-origin (the font preloads are same-origin), so the wildcard only invited other sites to read the pages. If another site ever needs a dagint.com asset, allow that one origin on that path rather than restoring `*`. |
+| **! Access-Control-Allow-Origin** | Removes the `Access-Control-Allow-Origin: *` Cloudflare Pages adds by default. No page or asset is fetched cross-origin (the font preloads are same-origin), so the wildcard only invited other sites to read the pages. The exception is `/rss.xml`, which keeps `*` in its own rule so browser-based feed readers can fetch it. If another site ever needs a dagint.com asset, allow that one origin on that path rather than restoring `*`. |
 
 These apply to every path (`/*`) on the deployed site.
 
